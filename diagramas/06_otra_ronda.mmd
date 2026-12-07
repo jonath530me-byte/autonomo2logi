@@ -1,0 +1,15 @@
+flowchart TD
+    A(["Inicio: jugar()"]) --> B["marcador = crear_marcador()<br/>numero_ronda = 1<br/>otra_ronda = verdadero"]
+    B --> C{"¿otra_ronda?"}
+    C -- Sí --> D["jugar_ronda(numero_ronda, marcador)<br/>CU-02: leer, generar, comparar,<br/>sumar punto y mostrar"]
+    D --> E[/"Preguntar: ¿Jugar otra ronda? (s/n)"/]
+    E --> F{"¿Respuesta es s o n?"}
+    F -- No --> G[/"Mostrar: responde s o n"/]
+    G --> E
+    F -- s --> H["otra_ronda = verdadero"]
+    F -- n --> I["otra_ronda = falso"]
+    H --> J["numero_ronda = numero_ronda + 1"]
+    I --> J
+    J --> C
+    C -- No --> K[/"Mostrar marcador final y ganador de la partida<br/>CU-08"/]
+    K --> L(["Fin"])

@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Inicio: leer_jugada(numero_ronda)"]) --> B[/"Pedir: Ronda N. Elige tu jugada (1, 2 o 3)"/]
+    B --> C[/"Leer texto escrito por el jugador"/]
+    C --> D{"¿El texto es un número entero?"}
+    D -- No --> E[/"Mostrar: escribe solo el número 1, 2 o 3"/]
+    E --> B
+    D -- Sí --> F["jugada = convertir texto a entero"]
+    F --> G{"¿jugada es 1, 2 o 3?"}
+    G -- No --> H[/"Mostrar: ese número no es una jugada"/]
+    H --> B
+    G -- Sí --> I(["Devolver jugada (a)"])

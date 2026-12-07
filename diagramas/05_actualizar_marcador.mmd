@@ -1,0 +1,11 @@
+flowchart TD
+    A(["Inicio: actualizar_marcador(marcador, resultado)"]) --> B{"¿resultado = EMPATE?"}
+    B -- Sí --> C["empates = empates + 1"]
+    B -- No --> D{"¿resultado = GANA_JUGADOR?"}
+    D -- Sí --> E["jugador = jugador + 1"]
+    D -- No --> F{"¿resultado = GANA_MAQUINA?"}
+    F -- Sí --> G["máquina = máquina + 1"]
+    F -- No --> H(["Error: resultado desconocido"])
+    C --> I(["Devolver marcador"])
+    E --> I
+    G --> I

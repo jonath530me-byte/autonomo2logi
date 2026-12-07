@@ -1,0 +1,19 @@
+flowchart TD
+    A(["Inicio"]) --> B["Marcador en cero<br/>jugador = 0, máquina = 0, empates = 0<br/>RF-01 · CU-01"]
+    B --> C[/"Leer jugada del jugador (a)<br/>1 = piedra, 2 = papel, 3 = tijera<br/>RF-02"/]
+    C --> D{"¿a es 1, 2 o 3?"}
+    D -- No --> E[/"Mostrar: jugada inválida"/]
+    E --> C
+    D -- Sí --> F["Generar jugada de la máquina (b) al azar<br/>RF-03 · CU-03"]
+    F --> G{"¿a = b?<br/>RF-04"}
+    G -- Sí --> H["Empate<br/>empates = empates + 1"]
+    G -- No --> I{"¿(a, b) es 1-3, 2-1 o 3-2?<br/>RF-05"}
+    I -- Sí --> J["Gana el jugador<br/>jugador = jugador + 1"]
+    I -- No --> K["Gana la máquina<br/>máquina = máquina + 1<br/>RF-06"]
+    H --> L[/"Mostrar resultado de la ronda y puntos<br/>RF-07 · CU-06"/]
+    J --> L
+    K --> L
+    L --> M{"¿Jugar otra ronda?<br/>RF-08 · CU-07"}
+    M -- Sí --> C
+    M -- No --> N[/"Mostrar marcador final y ganador<br/>CU-08"/]
+    N --> O(["Fin"])
